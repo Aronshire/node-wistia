@@ -1,12 +1,15 @@
 # node-wistia
 
-[![downloadsBadge](https://img.shields.io/npm/dt/node-wistia?style=for-the-badge)](https://npmjs.com/node-wistia)
-[![versionBadge](https://img.shields.io/npm/v/node-wistia?style=for-the-badge)](https://npmjs.com/node-wistia)
+[![npm downloads](https://img.shields.io/npm/dt/node-wistia?style=for-the-badge)](https://www.npmjs.com/package/node-wistia)
+[![npm version](https://img.shields.io/npm/v/node-wistia?style=for-the-badge)](https://www.npmjs.com/package/node-wistia)
+[![license](https://img.shields.io/github/license/Aronshire/node-wistia?style=for-the-badge)](./LICENSE)
 
-#### Includes
+A lightweight Node.js wrapper for the **Wistia Data & Upload APIs**.
 
-- Data API [Wistia data API docs](https://wistia.com/doc/data-api)
-- Upload API [Wistia upload API docs](https://wistia.com/doc/upload-api)
+### Supported Endpoints
+
+- **Data API** — [Wistia Data API Docs](https://wistia.com/support/developers/data-api)
+- **Upload API** — [Wistia Upload API Docs](https://wistia.com/support/developers/upload-api)
 
 ## Installation
 
@@ -14,70 +17,75 @@
 npm install node-wistia
 ```
 
-## Usages
+## Usage
 
 ### Upload Video
 
-#### With File
+#### From a Local File
+
 ```js
 const Wistia = require('node-wistia');
 const fs = require('fs');
 
-let wistia = new Wistia('****************************************************************');
+const wistia = new Wistia('YOUR_WISTIA_API_TOKEN');
 
-async function uploadVideo() {
-    let data = await wistia.uploadVideo({
-        file: fs.writeFileSync('test.mp4'),
-        name: 'Test Video Uploaded With File',
-        project_id: "*********"
-    })
-    console.log(data)
-};
+async function uploadFromFile() {
+    const data = await wistia.uploadVideo({
+        file: fs.createReadStream('test.mp4'),
+        name: 'Sample Video Uploaded From File',
+        project_id: 'YOUR_PROJECT_HASH_ID'
+    });
+    console.log(data);
+}
 ```
 
-#### With URL
+#### From a Remote URL
 
 ```js
 const Wistia = require('node-wistia');
 
-let wistia = new Wistia('****************************************************************');
+const wistia = new Wistia('YOUR_WISTIA_API_TOKEN');
 
-async function uploadVideo() {
-    let data = await wistia.uploadVideo({
-        url: 'https://www.website.com/test.mp4',
-        name: 'Test Video Uploaded With File',
-        project_id: "*********"
-    })
-    console.log(data)
-};
+async function uploadFromUrl() {
+    const data = await wistia.uploadVideo({
+        url: 'https://example.com/test.mp4',
+        name: 'Sample Video Uploaded From URL',
+        project_id: 'YOUR_PROJECT_HASH_ID'
+    });
+    console.log(data);
+}
 ```
 
-### Get Account Datas
+### Get Account Data
 
 ```js
-let account = await wistia.accountData();
+const account = await wistia.accountData();
 console.log(account);
 
-let stats = await wistia.accountStats();
+const stats = await wistia.accountStats();
 console.log(stats);
 ```
 
-### Get Media Datas
+### Get Media Data
 
 ```js
-let medias = await wistia.getMedias();
+const medias = await wistia.getMedias();
 console.log(medias);
 
-let media = await wistia.getMedia('********');
-console.log(media); 
+const media = await wistia.getMedia('MEDIA_HASH_ID');
+console.log(media);
 ```
 
-### Get Project Datas
+### Get Project Data
 
 ```js
-let projects = await wistia.getProjects();
+const projects = await wistia.getProjects();
 console.log(projects);
 
-let project = await wistia.getProject('********');
+const project = await wistia.getProject('PROJECT_HASH_ID');
 console.log(project);
 ```
+
+## License
+
+Released under the [MIT License](./LICENSE).

@@ -5,7 +5,7 @@ let wistia = new Wistia('*******************************************************
 
 async function withFile() {
     let data = await wistia.uploadVideo({
-        file: fs.writeFileSync('test.mp4'),
+        file: fs.createReadStream('test.mp4'),
         name: 'Test Video Uploaded With File',
         project_id: "*********"
     })
